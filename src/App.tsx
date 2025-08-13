@@ -1,14 +1,23 @@
-import { CounterProvider, initState } from "./context/CounterContext";
-import Counter from "./Counter";
+import { useState } from "react";
+import ProductList from "./components/ProductList";
+import Cart from "./components/Cart";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 function App() {
-  return (
+  const [viewCart, setViewCart] = useState(false);
+
+  const pageContent = viewCart ? <Cart /> : <ProductList />;
+
+  const content = (
     <>
-      <CounterProvider count={initState.count} text={initState.text}>
-        <Counter>{(num: number) => <>Current Count: {num}</>}</Counter>
-      </CounterProvider>
+      <Header viewCart={viewCart} setViewCart={setViewCart} />
+      {pageContent}
+      <Footer viewCart={viewCart} />
     </>
   );
+
+  return content;
 }
 
 export default App;
